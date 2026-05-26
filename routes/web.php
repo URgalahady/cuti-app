@@ -25,6 +25,10 @@ Route::get('/', function () {
             return redirect('/admin/dashboard');
         } elseif (Auth::user()->role == 'karyawan') {
             return redirect('/karyawan/dashboard');
+        } elseif (Auth::user()->role == 'manager') {
+            return redirect('/manager/dashboard');
+        } elseif (Auth::user()->role == 'hrd') {
+            return redirect('/hrd/dashboard');
         }
     }
     return redirect('/login');
@@ -70,4 +74,36 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/pengajuan/{id}/reject', [LeaveApplicationController::class, 'reject']);
 
     Route::resource('/admin/users', UserController::class);
+});
+
+Route::middleware(['auth', 'role:manager'])->group(function () {
+    Route::get('/manager/dashboard', function () {
+        $user = Auth::user();
+        $pendingCount = LeaveApplication::where('status', 'pending')->count();
+
+        return view('admin.dashboard', [
+            'user' => $user,
+            'pendingCount' => $pendingCount,
+        ]);
+    });
+
+    Route::get('/manager/daftar-pengajuan', [LeaveApplicationController::class, 'index']);
+    Route::post('/manager/pengajuan/{id}/approve', [LeaveApplicationController::class, 'approve']);
+    Route::post('/manager/pengajuan/{id}/reject', [LeaveApplicationController::class, 'reject']);
+});
+
+Route::middleware(['auth', 'role:hrd'])->group(function () {
+    Route::get('/hrd/dashboard', function () {
+        $user = Auth::user();
+        $pendingCount = LeaveApplication::where('status', 'pending')->count();
+
+        return view('admin.dashboard', [
+            'user' => $user,
+            'pendingCount' => $pendingCount,
+        ]);
+    });
+
+    Route::get('/hrd/daftar-pengajuan', [LeaveApplicationController::class, 'index']);
+    Route::post('/hrd/pengajuan/{id}/approve', [LeaveApplicationController::class, 'approve']);
+    Route::post('/hrd/pengajuan/{id}/reject', [LeaveApplicationController::class, 'reject']);
 });

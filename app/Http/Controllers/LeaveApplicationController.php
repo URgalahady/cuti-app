@@ -38,9 +38,26 @@ class LeaveApplicationController extends Controller
 
     public function index()
     {
-        $pendingApplications = LeaveApplication::where('status', 'pending')->get();
-        $approvedApplications = LeaveApplication::where('status', 'approved')->get();
-        $rejectedApplications = LeaveApplication::where('status', 'rejected')->get();
+        $user = Auth::user();
+
+        if ($user->role == 'manager') {
+            $pendingApplications = LeaveApplication::whereHas('user', function ($q) use ($user) {
+                $q->where('manager_id', $user->id);
+            })->where('status', 'pending')->get();
+
+            $approvedApplications = LeaveApplication::whereHas('user', function ($q) use ($user) {
+                $q->where('manager_id', $user->id);
+            })->where('status', 'approved')->get();
+
+            $rejectedApplications = LeaveApplication::whereHas('user', function ($q) use ($user) {
+                $q->where('manager_id', $user->id);
+            })->where('status', 'rejected')->get();
+        } else {
+            // admin and hrd see all
+            $pendingApplications = LeaveApplication::where('status', 'pending')->get();
+            $approvedApplications = LeaveApplication::where('status', 'approved')->get();
+            $rejectedApplications = LeaveApplication::where('status', 'rejected')->get();
+        }
 
         return view('admin.daftar-pengajuan', compact('pendingApplications', 'approvedApplications', 'rejectedApplications'));
     }
@@ -48,16 +65,31 @@ class LeaveApplicationController extends Controller
     public function approve($id)
     {
         $application = LeaveApplication::findOrFail($id);
+        $user = Auth::user();
+
+        // Managers may only approve applications of their subordinates
+        if ($user->role == 'manager' && $application->user->manager_id != $user->id) {
+            return redirect("/{$user->role}/daftar-pengajuan")->with('error', 'Anda tidak berwenang menyetujui pengajuan ini.');
+        }
+
         $application->update(['status' => 'approved']);
 
-        return redirect('/admin/daftar-pengajuan')->with('success', 'Pengajuan cuti disetujui.');
+        $base = $user->role ?? 'admin';
+        return redirect("/{$base}/daftar-pengajuan")->with('success', 'Pengajuan cuti disetujui.');
     }
 
     public function reject($id)
     {
         $application = LeaveApplication::findOrFail($id);
+        $user = Auth::user();
+
+        if ($user->role == 'manager' && $application->user->manager_id != $user->id) {
+            return redirect("/{$user->role}/daftar-pengajuan")->with('error', 'Anda tidak berwenang menolak pengajuan ini.');
+        }
+
         $application->update(['status' => 'rejected']);
 
-        return redirect('/admin/daftar-pengajuan')->with('success', 'Pengajuan cuti ditolak.');
+        $base = $user->role ?? 'admin';
+        return redirect("/{$base}/daftar-pengajuan")->with('success', 'Pengajuan cuti ditolak.');
     }
 }

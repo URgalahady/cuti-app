@@ -26,6 +26,10 @@ class AuthController extends Controller
                 return redirect()->intended('/admin/dashboard');
             } elseif (Auth::user()->role == 'karyawan') {
                 return redirect()->intended('/karyawan/dashboard');
+            } elseif (Auth::user()->role == 'manager') {
+                return redirect()->intended('/manager/dashboard');
+            } elseif (Auth::user()->role == 'hrd') {
+                return redirect()->intended('/hrd/dashboard');
             }
         }
 

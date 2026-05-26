@@ -16,7 +16,15 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, $role)
     {
-        if (Auth::check() && Auth::user()->role == $role) {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+
+        // Support multiple roles passed as comma- or pipe-separated list
+        $roles = preg_split('/[|,]/', $role);
+        $roles = array_map('trim', $roles);
+
+        if (in_array(Auth::user()->role, $roles)) {
             return $next($request);
         }
 

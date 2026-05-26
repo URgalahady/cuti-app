@@ -38,11 +38,11 @@
                                             <td>{{ $application->end_date }}</td>
                                             <td>{{ $application->reason }}</td>
                                             <td>
-                                                <form method="POST" action="/admin/pengajuan/{{ $application->id }}/approve" style="display:inline;">
+                                                <form method="POST" action="/{{ Auth::user()->role }}/pengajuan/{{ $application->id }}/approve" style="display:inline;">
                                                     @csrf
                                                     <button type="submit" class="btn btn-sm btn-success">Setujui</button>
                                                 </form>
-                                                <form method="POST" action="/admin/pengajuan/{{ $application->id }}/reject" style="display:inline;">
+                                                <form method="POST" action="/{{ Auth::user()->role }}/pengajuan/{{ $application->id }}/reject" style="display:inline;">
                                                     @csrf
                                                     <button type="submit" class="btn btn-sm btn-danger">Tolak</button>
                                                 </form>
