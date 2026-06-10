@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-heading">
-        <h3>Welcome, {{ $user->name }}!</h3>
+        <h3>Selamat Datang, {{ $user->name }}!</h3>
     </div>
 
     <div class="page-content">

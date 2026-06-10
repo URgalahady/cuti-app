@@ -26,12 +26,12 @@
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
                         <div class="form-group position-relative has-icon-left mb-4">
-                            <input type="email" class="form-control form-control-xl @error('email') is-invalid @enderror"
-                                   name="email" placeholder="Email" required value="{{ old('email') }}">
+                            <input type="text" class="form-control form-control-xl @error('login') is-invalid @enderror"
+                                   name="login" placeholder="Email atau Username" required value="{{ old('login') }}">
                             <div class="form-control-icon">
                                 <i class="bi bi-envelope"></i>
                             </div>
-                            @error('email')
+                            @error('login')
                                 <div class="invalid-feedback">
                                     {{ $message }}
                                 </div>

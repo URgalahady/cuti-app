@@ -10,7 +10,7 @@
     <section class="row">
         <div class="col-12 col-lg-12">
             <div class="row">
-                <div class="col-6 col-lg-4 col-md-6">
+                <div class="col-6 col-lg-3 col-md-6">
                     <div class="card">
                         <div class="card-body px-3 py-4-5">
                             <div class="row">
@@ -20,8 +20,44 @@
                                     </div>
                                 </div>
                                 <div class="col-md-8">
-                                    <h6 class="text-muted font-semibold">Jumlah Ajuan Cuti</h6>
-                                    <h6 class="font-extrabold mb-0">{{ $leaveCount }} Ajuan</h6>
+                                    <h6 class="text-muted font-semibold">Menunggu Persetujuan</h6>
+                                    <h6 class="font-extrabold mb-0">{{ $pendingCount }}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-3 py-4-5">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stats-icon green">
+                                        <i class="iconly-boldCheckout"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-muted font-semibold">Disetujui</h6>
+                                    <h6 class="font-extrabold mb-0">{{ $approvedCount }}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-3 py-4-5">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stats-icon red">
+                                        <i class="iconly-boldClose"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-muted font-semibold">Ditolak</h6>
+                                    <h6 class="font-extrabold mb-0">{{ $rejectedCount }}</h6>
                                 </div>
                             </div>
                         </div>

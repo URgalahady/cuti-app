@@ -117,6 +117,12 @@
                                                     <option value="karyawan"
                                                         {{ old('role', $user->role) == 'karyawan' ? 'selected' : '' }}>
                                                         Karyawan</option>
+                                                    <option value="manager"
+                                                        {{ old('role', $user->role) == 'manager' ? 'selected' : '' }}>
+                                                        Manager</option>
+                                                    <option value="hrd"
+                                                        {{ old('role', $user->role) == 'hrd' ? 'selected' : '' }}>
+                                                        HRD</option>
                                                 </select>
                                                 @error('role')
                                                     <div class="invalid-feedback">
